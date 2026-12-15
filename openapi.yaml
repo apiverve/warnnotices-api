@@ -1,0 +1,136 @@
+openapi: 3.0.4
+info:
+  title: WARN Notices
+  description: >-
+    WARN Notices is a WARN Act notices API that searches the layoff and closure
+    notices employers file with state labor departments, covering California,
+    New Jersey, Ohio, Texas and Virginia. Search by company name, state and date
+    range to get each notice's company, state, city, notice date, effective date
+    and whether it is a closure or a layoff, while paid plans add the number of
+    employees affected and the site's street address, county and ZIP code.
+  termsOfService: https://apiverve.com/terms/
+  contact:
+    name: APIVerve Support
+    email: hello@apiverve.com
+    url: https://apiverve.com/contact
+  version: 1.0.0
+externalDocs:
+  description: Learn more about APIVerve
+  url: https://docs.apiverve.com?utm_source=openapi
+servers:
+  - url: https://api.apiverve.com/
+paths:
+  /v1/warnnotices:
+    get:
+      summary: WARN Notices
+      description: >-
+        Search WARN Act layoff and closure notices by company, state, type and
+        notice date window
+      operationId: warnnotices
+      parameters:
+        - name: company
+          in: query
+          schema:
+            type: string
+          required: false
+          description: Company name or part of it; every word must start a word of the name
+          example: Genentech
+        - name: state
+          in: query
+          schema:
+            type: string
+          required: false
+          description: >-
+            Two-letter code of a covered state: CA, NJ, OH, TX or VA. Omit to
+            search all
+          example: TX
+        - name: type
+          in: query
+          schema:
+            type: string
+          required: false
+          description: 'Only notices of this type: closure, layoff or relocation'
+          example: closure
+        - name: from
+          in: query
+          schema:
+            type: string
+          required: false
+          description: >-
+            Earliest notice date, YYYY-MM-DD. Defaults to 365 days before to;
+            the window can span at most 3 years
+          example: '2026-01-01'
+        - name: to
+          in: query
+          schema:
+            type: string
+          required: false
+          description: >-
+            Latest notice date, YYYY-MM-DD. Defaults to today, or a year after
+            from
+          example: '2026-12-31'
+        - name: limit
+          in: query
+          schema:
+            type: integer
+          required: false
+          description: Maximum notices to return (1-50); free plans get up to 5
+          example: 25
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    description: status
+                  error:
+                    type: string
+                    description: error
+                  data:
+                    type: object
+                    description: data
+              example:
+                status: ok
+                error: null
+                data:
+                  count: 1
+                  totalMatches: 1
+                  from: '2026-01-01'
+                  to: '2026-12-31'
+                  statesSearched:
+                    - CA
+                    - NJ
+                    - OH
+                    - TX
+                    - VA
+                  notices:
+                    - company: Genentech, Inc.
+                      state: CA
+                      city: South San Francisco
+                      noticeDate: '2026-06-26'
+                      noticeDatePrecision: day
+                      effectiveDate: '2026-07-29'
+                      type: layoff
+                      typeDetail: Layoff Permanent
+                      employeesAffected: 103
+                      address: 1 DNA Way
+                      county: San Mateo
+                      zip: '94080'
+        '401':
+          description: Your request was not authorized, or your API Key was invalid
+        '404':
+          description: Requested resource was not found
+        '500':
+          description: A server error has occurred, try again later
+components:
+  securitySchemes:
+    api_key:
+      type: apiKey
+      name: x-api-key
+      in: header
+security:
+  - api_key: []
