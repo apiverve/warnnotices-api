@@ -1,0 +1,16 @@
+name: apiverve_warnnotices
+description: "WARN Notices is a WARN Act notices API that searches the layoff and closure notices employers file with state labor departments, covering California, New Jersey, Ohio, Texas and Virginia. Search by company name, state and date range to get each notice's company, state, city, notice date, effective date and whether it is a closure or a layoff, while paid plans add the number of employees affected and the site's street address, county and ZIP code."
+version: 1.2.8
+homepage: https://apiverve.com/marketplace/warnnotices?utm_source=dart&utm_medium=referral&utm_content=homepage
+repository: https://github.com/apiverve/warnnotices-api/tree/main/dart
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  http: ^1.1.0
+  http_parser: ^4.0.0
+
+dev_dependencies:
+  lints: ^3.0.0
+  test: ^1.24.0
